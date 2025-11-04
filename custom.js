@@ -129,58 +129,97 @@ function insertMentionedPostTextAndSetImg(stream, originalPost) {
   if (!a || !a?.classList?.contains('PostMention')) return;
   const id = a.getAttribute('data-id');
   if (!id) return;
-  const post = stream.querySelector(`.[data-id="${id}"]`);
-  if (!post) { fetchAndInsertMentionedPost(id, a, p, originalPost); return; }
+  const post = stream.querySelector(`.PostStream-item[data-id="${id}"]`);
+  if (!post) {
+    // use cache if available
+    const postData = postDataMap.get(id);
+    if (postData) {
+      insertMentionedPost(postData.attributes?.number, postData.attributes?.contentHtml, a, p, originalPost);
+      return;
+    }
+    return [id, a, p, originalPost];
+  }
   const postBody = post.querySelector('.Post-body');
   if (!postBody) return;
 
   insertMentionedPost(post.getAttribute('data-number'), postBody.innerHTML, a, p, originalPost);
-
-  async function fetchAndInsertMentionedPost(id, a, p, originalPost) {
-    const resp = await fetch(`/api/posts/${id}`);
-    if (!resp.ok) { processed.delete(originalPost); return; }
-    const data = await resp.json();
-    if (!(data && data.data && data.data.type === "posts" && data.data.id === id)) return;
-    insertMentionedPost(data.data.attributes?.number, data.data.attributes?.contentHtml, a, p, originalPost);
-  }
-
-  function insertMentionedPost(postNumber, postTextHTML, a, p, originalPost) {
-    if (!a || !p) return;
-  
-    const quote = document.createElement('blockquote');
-    quote.className = '_mentioned-quote';
-    quote.innerHTML = `<span class='postNumber'>#${postNumber}</span><div class='_mentioned-content'></div>`;
-    const content = quote.querySelector('._mentioned-content');
-    content.innerHTML = postTextHTML || '[无法获取引用内容]';
-    const firstChild = content.childNodes[0];
-    if (!firstChild) return;
-    let mention = firstChild.childNodes[0];
-    if (mention && mention.classList?.contains('PostMention') && firstChild.contains(mention))
-      firstChild.removeChild(mention);
-  
-    // test if content has more than one htmlelement child
-    if (content.firstChild?.tagName !== 'P' || content.firstChild?.querySelector('br')) {
-      // move a to quote's firstchild
-      quote.insertBefore(a, quote.firstChild);
-    }
-    else {
-      // move a to firstchild's firstchild
-      firstChild.insertBefore(document.createTextNode(' '), firstChild.firstChild);
-      firstChild.insertBefore(a, firstChild.firstChild);
-    };
-    // for 'p' (mentioned at ps[0]), remove all leading empty/whitespace/br nodes
-    while (p.firstChild && ((p.firstChild.nodeType === Node.ELEMENT_NODE && p.firstChild.tagName === 'BR') ||
-      (p.firstChild.nodeType === Node.TEXT_NODE && p.firstChild.textContent.trim().length === 0)))
-      p.removeChild(p.firstChild);
-    a.classList.add('_orig-poster');
-    quote.onclick = () => a.click();
-    originalPost.parentNode.insertBefore(quote, originalPost);
-  }
 }
 
+const postDataMap = new Map(); // cache fetched post data
+
+// [id, a, p, originalPost]
+async function fetchAndInsertMentionedPosts(list) {
+  // clear cache if too big
+  if (postDataMap.size > 1e3) postDataMap.clear();
+
+  // filter out already cached
+  list = list.filter(item => !postDataMap.has(item[0]));
+
+  // we still need to process even if the list is empty, as it only contains uncached items
+  if (list.length > 0) { // only fetch if needed
+    const ids = [...new Set(list.map(item => item[0]))]; // unique ids
+    const resp = await fetch(`/api/posts?filter[id]=${ids.join(',')}`);
+    if (!resp.ok) {
+      list.forEach(item => processed.delete(item[3]));
+      return;
+    }
+    const data = await resp.json();
+    if (!(data && data.data && Array.isArray(data.data)))
+      return;
+    data.data.forEach(postData => {
+      if (postData && postData.type === "posts" && postData.id) {
+        postDataMap.set(postData.id, postData);
+      }
+    });
+  }
+  list.forEach(item => {
+    const [id, a, p, originalPost] = item;
+    const postData = postDataMap.get(id);
+    if (postData)
+      insertMentionedPost(postData.attributes?.number, postData.attributes?.contentHtml, a, p, originalPost);
+  });
+}
+
+function insertMentionedPost(postNumber, postTextHTML, a, p, originalPost) {
+  if (!a || !p) return;
+
+  const quote = document.createElement('blockquote');
+  quote.className = '_mentioned-quote';
+  quote.innerHTML = `<span class='postNumber'>#${postNumber}</span><div class='_mentioned-content'></div>`;
+  const content = quote.querySelector('._mentioned-content');
+  content.innerHTML = postTextHTML || '[无法获取引用内容]';
+  const firstChild = content.childNodes[0];
+  if (!firstChild) return;
+  let mention = firstChild.childNodes[0];
+  if (mention && mention.classList?.contains('PostMention') && firstChild.contains(mention))
+    firstChild.removeChild(mention);
+
+  // test if content has more than one htmlelement child
+  if (content.firstChild?.tagName !== 'P' || content.firstChild?.querySelector('br')) {
+    // move a to quote's firstchild
+    quote.insertBefore(a, quote.firstChild);
+  }
+  else {
+    // move a to firstchild's firstchild
+    firstChild.insertBefore(document.createTextNode(' '), firstChild.firstChild);
+    firstChild.insertBefore(a, firstChild.firstChild);
+  };
+  // for 'p' (mentioned at ps[0]), remove all leading empty/whitespace/br nodes
+  while (p.firstChild && ((p.firstChild.nodeType === Node.ELEMENT_NODE && p.firstChild.tagName === 'BR') ||
+    (p.firstChild.nodeType === Node.TEXT_NODE && p.firstChild.textContent.trim().length === 0)))
+    p.removeChild(p.firstChild);
+  a.classList.add('_orig-poster');
+  quote.onclick = () => a.click();
+  originalPost.parentNode.insertBefore(quote, originalPost);
+}
 
 function checkPosts(stream) {
-  stream.querySelectorAll('.Post-body').forEach(el => insertMentionedPostTextAndSetImg(stream, el));
+  let needsFetch = new Set();
+  stream.querySelectorAll('.Post-body').forEach(el => {
+    const res = insertMentionedPostTextAndSetImg(stream, el);
+    if (res) needsFetch.add(res);
+  });
+  if (needsFetch.size > 0) fetchAndInsertMentionedPosts([...needsFetch]);
 }
 
 observeElements([
