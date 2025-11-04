@@ -13,7 +13,7 @@ article.editing {
   cursor: not-allowed;
 }
 
-:is(.PostUser-badges, .DiscussionListItem-badges)>li>.Badge {
+:is(.PostUser-badges, .DiscussionListItem-badges) > li > .Badge {
   transform: scale(0.6) translateY(-87.5%);
   opacity: 0.6;
 }
@@ -26,14 +26,11 @@ article.editing {
   background: #ff5722 !important;
 }
 
-.Badge--frontpage>.fa-home:before {
+.Badge--frontpage > .fa-home:before {
   content: "\f3a5";
 }
 
-#site-footer-padding {
-  margin-top: 3rem
-}
-
+#site-footer-padding {margin-top: 3rem}
 footer#site-footer-wrapper {
   /*position: fixed;
   bottom: 0;
@@ -55,11 +52,7 @@ footer#site-footer-wrapper {
   font-size: 0.95em;
 }
 
-#site-footer p {
-  margin: 0.0625em 0;
-  display: inline-block
-}
-
+#site-footer p {margin: 0.0625em 0; display: inline-block}
 /*p.site-footer-copyright {
   transition: all 0.5s;
   max-height: 0;
@@ -72,104 +65,38 @@ footer#site-footer-wrapper {
   margin: inherit;
   padding: 0.15em 0 0.075em;
 }*/
-.dot-sep::before {
-  content: '·';
-  padding: 0 0.0625em;
-  font-weight: bold
-}
+.dot-sep::before {content: '·'; padding: 0 0.0625em; font-weight: bold}
 
-#site-footer-left,
-#site-footer-right {
-  margin: 0;
-  display: inline-block
-}
-
-#site-footer-right {
-  float: right
-}
-
+#site-footer-left, #site-footer-right {margin: 0; display: inline-block}
+#site-footer-right {float: right}
 @media (max-width: 767.98px) {
-  #site-footer-right {
-    float: unset;
-    font-size: 95%;
-    margin-top: 0.25em
-  }
-
-  #site-footer-left,
-  #site-footer-right {
-    display: block
-  }
-
-  .CheckInButton--green>.Button-icon {
-    color: var(--switch-on-color);
-    filter: brightness(1.25) saturate(0.85);
-    opacity: 0.75
-  }
-
-  .CheckInButton--yellow>.Button-icon {
-    color: var(--following-bg);
-    filter: saturate(0.875)
-  }
+  #site-footer-right {float: unset; font-size: 95%; margin-top: 0.25em}
+  #site-footer-left, #site-footer-right {display: block}
+  .CheckInButton--green > .Button-icon {color: var(--switch-on-color); filter: brightness(1.25) saturate(0.85); opacity: 0.75}
+  .CheckInButton--yellow > .Button-icon {color: var(--following-bg); filter: saturate(0.875)}
 }
 
 @media (min-width: 768px) and (max-width: 863.98px) {
-  .item-link10 .LinksButton-title {
-    display: none
-  }
+  .item-link10 .LinksButton-title {display: none}
 }
 
-.CheckInButton--yellow {
-  animation: 0.975s linear 0.625s 1.5 shake
-}
+.CheckInButton--yellow {animation: 0.975s linear 0.625s 1.5 shake}
 
 @keyframes shake {
-  0% {
-    transform: translate(1px, 1px) rotate(0deg);
-  }
-
-  10% {
-    transform: translate(-1px, -2px) rotate(-1deg);
-  }
-
-  20% {
-    transform: translate(-2px, 0px) rotate(1deg);
-  }
-
-  30% {
-    transform: translate(2px, 1px) rotate(0deg);
-  }
-
-  40% {
-    transform: translate(1px, -1px) rotate(1deg);
-  }
-
-  50% {
-    transform: translate(-1px, 2px) rotate(-1deg);
-  }
-
-  60% {
-    transform: translate(-2px, 1px) rotate(0deg);
-  }
-
-  70% {
-    transform: translate(1px, 1px) rotate(-1deg);
-  }
-
-  80% {
-    transform: translate(-1px, -1px) rotate(1deg);
-  }
-
-  90% {
-    transform: translate(1px, 2px) rotate(0deg);
-  }
-
-  100% {
-    transform: translate(1px, -1px) rotate(-1deg);
-  }
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-2px, 0px) rotate(1deg); }
+  30% { transform: translate(2px, 1px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-2px, 1px) rotate(0deg); }
+  70% { transform: translate(1px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -1px) rotate(-1deg); }
 }
 
-._true-username,
-._numeric-user-id {
+._true-username, ._numeric-user-id {
   font-size: 70%;
   margin-left: 0.4em;
   opacity: 0.8;
@@ -179,31 +106,18 @@ footer#site-footer-wrapper {
   font-size: 82.5%;
 }
 
-.Post-body {
-  overflow: visible
-}
-
-.Post-body img {
-  max-height: 75vh
-}
-
+.Post-body {overflow: visible}
+.Post-body img {max-height: 75vh}
 .tieba_stickers {
   width: 24px;
   vertical-align: middle;
   position: relative;
   top: -1.5px;
 }
-
-._mentioned-quote .tieba_stickers {
-  width: 19px
-}
-
-._mentioned-quote ._only-stickers>.tieba_stickers {
-  width: 24px
-}
-
+._mentioned-quote .tieba_stickers {width: 19px}
+._mentioned-quote ._only-stickers > .tieba_stickers {width: 24px}
 /*.Post-body p:not(:has(:not(.tieba_stickers)))*/
-._only-stickers>.tieba_stickers {
+._only-stickers > .tieba_stickers {
   width: revert-layer;
 }
 
@@ -221,86 +135,24 @@ footer#site-footer-wrapper {
   cursor: pointer;
   opacity: 0.9375;
 }
+.Post--hidden ._mentioned-quote {display: none}
+.Post--hidden.revealContent ._mentioned-quote {display: revert; opacity: 0.7}
+.CommentPost :is(.PostMention, .UserMention) {vertical-align: top}
+._mentioned-quote .PostMention._orig-poster::before {content: '\f101'}
+._mentioned-quote .PostMention._orig-poster {margin-left: -0.5em}
+._mentioned-quote img {max-width: 12.5%}
+._mentioned-quote blockquote {font-size: 97%; filter: brightness(1.075); background: inherit; padding: 6px 11px; margin: 0.875em}
+._mentioned-quote .postNumber {margin: 0 -0.5em 0 1em; background: var(--body-bg); padding: 0 0.5em; border-radius: var(--border-radius)}
+._mentioned-content {margin: 0; line-height: 1.4}
+._orig-poster ~ ._mentioned-content {margin-top: 4px}
 
-.Post--hidden ._mentioned-quote {
-  display: none
-}
-
-.Post--hidden.revealContent ._mentioned-quote {
-  display: revert;
-  opacity: 0.7
-}
-
-.CommentPost :is(.PostMention, .UserMention) {
-  vertical-align: top
-}
-
-._mentioned-quote .PostMention._orig-poster::before {
-  content: '\f101'
-}
-
-._mentioned-quote .PostMention._orig-poster {
-  margin-left: -0.5em
-}
-
-._mentioned-quote img {
-  max-width: 12.5%
-}
-
-._mentioned-quote blockquote {
-  font-size: 97%;
-  filter: brightness(1.075);
-  background: inherit;
-  padding: 6px 11px;
-  margin: 0.875em
-}
-
-._mentioned-quote .postNumber {
-  margin: 0 -0.5em 0 1em;
-  background: var(--body-bg);
-  padding: 0 0.5em;
-  border-radius: var(--border-radius)
-}
-
-._mentioned-content {
-  margin: 0;
-  line-height: 1.4
-}
-
-._orig-poster~._mentioned-content {
-  margin-top: 4px
-}
-
-aside .Reactions .CommentPost--Reactions ul li button {
-  padding: 1px
-}
-
-aside .Reactions .CommentPost--Reactions ul {
-  padding: 0 6px;
-  min-width: 180px
-}
-
-aside .Reactions .CommentPost--Reactions {
-  transform: translateX(-20px)
-}
-
-aside .Reactions .Button-label {
-  margin: 0 3.5px !important
-}
-
-.Reactions--reactions .Button-label>span:has(.emoji:only-child)::after {
-  content: "1";
-  margin-left: 2px
-}
-
-.Reactions--reactions .Button-label>span:has(.count)::after {
-  content: "";
-  margin: 0
-}
-
-aside .Reactions .Reactions--reactions .Button-emoji-parent {
-  padding: 8px 7px 8px 4px
-}
+aside .Reactions .CommentPost--Reactions ul li button {padding: 1px}
+aside .Reactions .CommentPost--Reactions ul {padding: 0 6px; min-width: 180px}
+aside .Reactions .CommentPost--Reactions {transform: translateX(-20px)}
+aside .Reactions .Button-label {margin: 0 3.5px !important}
+.Reactions--reactions .Button-label > span:has(.emoji:only-child)::after {content: "1"; margin-left: 2px}
+.Reactions--reactions .Button-label > span:has(.count)::after {content: ""; margin: 0}
+aside .Reactions .Reactions--reactions .Button-emoji-parent {padding: 8px 7px 8px 4px}
 
 /*.Post {padding-top: 18px; padding-bottom: 18px}
 .CommentPost {padding-bottom: 12px}
