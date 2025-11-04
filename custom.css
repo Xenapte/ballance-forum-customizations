@@ -1,0 +1,308 @@
+.Form-group:has(> input.FormControl[name="username"])::after {
+  content: "Username is permanent after registration. Please choose carefully!";
+  display: block;
+  font-size: 90%;
+}
+
+html[lang="zh-Hans"] .Form-group:has(> input.FormControl[name="username"])::after {
+  content: "用户名注册后无法更改，请慎重填写！";
+}
+
+article.editing {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+:is(.PostUser-badges, .DiscussionListItem-badges)>li>.Badge {
+  transform: scale(0.6) translateY(-87.5%);
+  opacity: 0.6;
+}
+
+.Badge {
+  filter: saturate(0.66667);
+}
+
+.Badge--frontpage {
+  background: #ff5722 !important;
+}
+
+.Badge--frontpage>.fa-home:before {
+  content: "\f3a5";
+}
+
+#site-footer-padding {
+  margin-top: 3rem
+}
+
+footer#site-footer-wrapper {
+  /*position: fixed;
+  bottom: 0;
+  margin: 0;
+  width: 100%;
+  left: 0;*/
+  background: var(--hero-bg);
+  box-shadow: 0 0 6px var(--shadow-color), 0 -4px 8px rgba(0, 0, 0, 0.075);
+}
+
+#site-footer {
+  margin: 0;
+  padding: 0.875em 2em;
+  color: rgb(137, 137, 140);
+  background: rgba(127, 127, 127, 0.04);
+  /*max-width: 900px;*/
+  box-sizing: inherit;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+#site-footer p {
+  margin: 0.0625em 0;
+  display: inline-block
+}
+
+/*p.site-footer-copyright {
+  transition: all 0.5s;
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+}
+#site-footer:hover p.site-footer-copyright {
+  max-height: 1.375em;
+  opacity: 1;
+  margin: inherit;
+  padding: 0.15em 0 0.075em;
+}*/
+.dot-sep::before {
+  content: '·';
+  padding: 0 0.0625em;
+  font-weight: bold
+}
+
+#site-footer-left,
+#site-footer-right {
+  margin: 0;
+  display: inline-block
+}
+
+#site-footer-right {
+  float: right
+}
+
+@media (max-width: 767.98px) {
+  #site-footer-right {
+    float: unset;
+    font-size: 95%;
+    margin-top: 0.25em
+  }
+
+  #site-footer-left,
+  #site-footer-right {
+    display: block
+  }
+
+  .CheckInButton--green>.Button-icon {
+    color: var(--switch-on-color);
+    filter: brightness(1.25) saturate(0.85);
+    opacity: 0.75
+  }
+
+  .CheckInButton--yellow>.Button-icon {
+    color: var(--following-bg);
+    filter: saturate(0.875)
+  }
+}
+
+@media (min-width: 768px) and (max-width: 863.98px) {
+  .item-link10 .LinksButton-title {
+    display: none
+  }
+}
+
+.CheckInButton--yellow {
+  animation: 0.975s linear 0.625s 1.5 shake
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+
+  20% {
+    transform: translate(-2px, 0px) rotate(1deg);
+  }
+
+  30% {
+    transform: translate(2px, 1px) rotate(0deg);
+  }
+
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+
+  60% {
+    transform: translate(-2px, 1px) rotate(0deg);
+  }
+
+  70% {
+    transform: translate(1px, 1px) rotate(-1deg);
+  }
+
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(1px, -1px) rotate(-1deg);
+  }
+}
+
+._true-username,
+._numeric-user-id {
+  font-size: 70%;
+  margin-left: 0.4em;
+  opacity: 0.8;
+}
+
+.UserHero ._true-username {
+  font-size: 82.5%;
+}
+
+.Post-body {
+  overflow: visible
+}
+
+.Post-body img {
+  max-height: 75vh
+}
+
+.tieba_stickers {
+  width: 24px;
+  vertical-align: middle;
+  position: relative;
+  top: -1.5px;
+}
+
+._mentioned-quote .tieba_stickers {
+  width: 19px
+}
+
+._mentioned-quote ._only-stickers>.tieba_stickers {
+  width: 24px
+}
+
+/*.Post-body p:not(:has(:not(.tieba_stickers)))*/
+._only-stickers>.tieba_stickers {
+  width: revert-layer;
+}
+
+._mentioned-quote {
+  background: var(--control-bg);
+  color: var(--control-color);
+  border-radius: var(--border-radius);
+  padding: 8px 15px 7px;
+  border-top: 2px dashed var(--body-bg);
+  border-bottom: 2px dashed var(--body-bg);
+  max-height: 7.5em;
+  overflow: auto;
+  margin: 0 2em 0.75em 1em;
+  font-size: 90%;
+  cursor: pointer;
+  opacity: 0.9375;
+}
+
+.Post--hidden ._mentioned-quote {
+  display: none
+}
+
+.Post--hidden.revealContent ._mentioned-quote {
+  display: revert;
+  opacity: 0.7
+}
+
+.CommentPost :is(.PostMention, .UserMention) {
+  vertical-align: top
+}
+
+._mentioned-quote .PostMention._orig-poster::before {
+  content: '\f101'
+}
+
+._mentioned-quote .PostMention._orig-poster {
+  margin-left: -0.5em
+}
+
+._mentioned-quote img {
+  max-width: 12.5%
+}
+
+._mentioned-quote blockquote {
+  font-size: 97%;
+  filter: brightness(1.075);
+  background: inherit;
+  padding: 6px 11px;
+  margin: 0.875em
+}
+
+._mentioned-quote .postNumber {
+  margin: 0 -0.5em 0 1em;
+  background: var(--body-bg);
+  padding: 0 0.5em;
+  border-radius: var(--border-radius)
+}
+
+._mentioned-content {
+  margin: 0;
+  line-height: 1.4
+}
+
+._orig-poster~._mentioned-content {
+  margin-top: 4px
+}
+
+aside .Reactions .CommentPost--Reactions ul li button {
+  padding: 1px
+}
+
+aside .Reactions .CommentPost--Reactions ul {
+  padding: 0 6px;
+  min-width: 180px
+}
+
+aside .Reactions .CommentPost--Reactions {
+  transform: translateX(-20px)
+}
+
+aside .Reactions .Button-label {
+  margin: 0 3.5px !important
+}
+
+.Reactions--reactions .Button-label>span:has(.emoji:only-child)::after {
+  content: "1";
+  margin-left: 2px
+}
+
+.Reactions--reactions .Button-label>span:has(.count)::after {
+  content: "";
+  margin: 0
+}
+
+aside .Reactions .Reactions--reactions .Button-emoji-parent {
+  padding: 8px 7px 8px 4px
+}
+
+/*.Post {padding-top: 18px; padding-bottom: 18px}
+.CommentPost {padding-bottom: 12px}
+.Post-actions {margin-top: -8px}
+.Post-footer, .Post-header {margin-top: 0; margin-bottom: 12px}*/
