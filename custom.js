@@ -38,32 +38,27 @@ function addUsername(node, noLink = false) {
 }
 
 function addForUserDirectory(target) {
-  const observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      if (mutation.type !== 'childList') continue;
-      for (const node of mutation.addedNodes) {
-        if (!(node instanceof HTMLElement)) continue;
-        const result = addUsername(node);
-        if (!result) continue;
-        const { userLink, nameBadge } = result;
-        const idBadge = document.createElement('span');
-        idBadge.className = '_numeric-user-id';
-        idBadge.textContent = `#${node.getAttribute('data-id')}`;
-        userLink.parentNode.insertBefore(idBadge, nameBadge.nextSibling);
-        userLink.parentNode.insertBefore(document.createTextNode(' '), idBadge);
-      }
-    }
+  target.childNodes.forEach(node => {
+    if (!(node instanceof HTMLElement)) return;
+    const result = addUsername(node);
+    if (!result) return;
+    const { userLink, nameBadge } = result;
+    const idBadge = document.createElement('span');
+    idBadge.className = '_numeric-user-id';
+    idBadge.textContent = `#${node.getAttribute('data-id')}`;
+    userLink.parentNode.insertBefore(idBadge, nameBadge.nextSibling);
+    userLink.parentNode.insertBefore(document.createTextNode(' '), idBadge);
   });
-
-  observer.observe(target, { childList: true });
 }
 
-function observeElements(targets) {
-  // targets = [ { selector, callback, once = true }, ... ]
+function observeElements(targets, root = document.body) {
+  // targets = [ { s: selector, c: callback, o: once = true, e: everyMutation = false }, ... ]
   const observed = new Map();
+  const cache = new Map();
+  let scheduled = false;
 
-  // Run callback immediately if element already exists
-  for (const { s, c, o = true } of targets) { // { selector, callback, once = true }
+  // Initial run
+  for (const { s, c, o = true } of targets) {
     const el = document.querySelector(s);
     if (el) {
       c(el);
@@ -73,34 +68,42 @@ function observeElements(targets) {
     }
   }
 
+  // Disconnect if everything already found
   if ([...observed.values()].every(v => v)) return;
-
-  let scheduled = false;
 
   const observer = new MutationObserver(() => {
     if (scheduled) return;
     scheduled = true;
+
     requestAnimationFrame(() => {
       scheduled = false;
-      for (const { s, c, o = true } of targets) {
-        if (o && observed.get(s)) continue;
 
-        const el = document.querySelector(s);
-        if (el) {
+      for (const { s, c, o = true, e = false } of targets) {
+        const done = observed.get(s);
+        if (o && done && !e) continue; // skip if once and not every-mutation
+
+        let el = cache.get(s);
+        if (el && !document.contains(el)) el = null;
+
+        if (!el) {
+          el = document.querySelector(s);
+          cache.set(s, el);
+        }
+
+        if (el && (e || !done)) {
           c(el);
-          if (o) observed.set(s, true);
-        } else if (!o) {
+          if (o && !e) observed.set(s, true);
+        } else if (!el && !o) {
           observed.set(s, false);
         }
       }
+
       if ([...observed.values()].every(v => v)) observer.disconnect();
     });
   });
 
-  observer.observe(document.querySelector("main"), {
-    childList: true,
-    subtree: true
-  });
+  observer.observe(root, { childList: true, subtree: true });
+  return observer;
 }
 
 const refreshButton = document.createElement('li');
@@ -224,10 +227,11 @@ function checkPosts(stream) {
 }
 
 observeElements([
-  { s: '.UserDirectoryList-users', c: addForUserDirectory, o: false },
-  { s: '.UserCard--popover', c: addUsername, o: false },
-  { s: '.UserHero', c: el => addUsername(el, true), o: false },
-  { s: '.IndexPage-toolbar-action', c: insertRefreshButton, o: false },
-  { s: '.PostStream', c: checkPosts, o: false },
-]);
+  { s: '.UserDirectoryList-users', c: addForUserDirectory, o: false, e: false },
+  { s: '.UserCard--popover', c: addUsername, o: false, e: false },
+  { s: '.UserHero', c: el => addUsername(el, true), o: false, e: false },
+  { s: '.IndexPage-toolbar-action', c: insertRefreshButton, o: false, e: false },
+  { s: '.PostStream', c: checkPosts, o: false, e: false },
+], document.querySelector('main'));
+
 })();
