@@ -124,8 +124,9 @@ function insertMentionedPostTextAndSetImg(stream, originalPost) {
       p.classList.add('_only-stickers');
   });
   const p = ps[0];
+  // don't parse if the mention is in a quote
   if (p?.parentElement?.parentElement?.tagName === "BLOCKQUOTE") return;
-  const a = p?.childNodes[0];
+  const a = p?.childNodes[0]; // only with a leading mention
   if (!a || !a?.classList?.contains('PostMention')) return;
   const id = a.getAttribute('data-id');
   if (!id) return;
@@ -137,7 +138,7 @@ function insertMentionedPostTextAndSetImg(stream, originalPost) {
       insertMentionedPost(postData.attributes?.number, postData.attributes?.contentHtml, a, p, originalPost);
       return;
     }
-    return [id, a, p, originalPost];
+    return [id, a, p, originalPost]; // to be fetched later
   }
   const postBody = post.querySelector('.Post-body');
   if (!postBody) return;
@@ -153,11 +154,11 @@ async function fetchAndInsertMentionedPosts(list) {
   if (postDataMap.size > 1e3) postDataMap.clear();
 
   // filter out already cached
-  list = list.filter(item => !postDataMap.has(item[0]));
+  let ids = [...new Set(list.map(item => item[0]))]; // unique ids
+  ids = ids.filter(id => !postDataMap.has(id));
 
   // we still need to process even if the list is empty, as it only contains uncached items
-  if (list.length > 0) { // only fetch if needed
-    const ids = [...new Set(list.map(item => item[0]))]; // unique ids
+  if (ids.length > 0) { // only fetch if needed
     const resp = await fetch(`/api/posts?filter[id]=${ids.join(',')}`);
     if (!resp.ok) {
       list.forEach(item => processed.delete(item[3]));
