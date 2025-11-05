@@ -74,7 +74,7 @@ function observeElements(targets, root = document.body) {
     if (scheduled) return;
     scheduled = true;
 
-    requestAnimationFrame(() => {
+    queueMicrotask(() => {
       scheduled = false;
 
       for (const { s, c, o = true, e = false } of targets) {
