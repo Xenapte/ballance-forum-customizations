@@ -4,7 +4,6 @@
 const processed = new WeakSet();
 
 function nodeExists(node) {
-  if (processed.size > 2e3) processed = new WeakSet();
   if (processed.has(node)) return true;
   processed.add(node);
   return false;
